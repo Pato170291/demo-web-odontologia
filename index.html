@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<title>Sonrisa Viva Odontología</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Consultorio odontológico: ortodoncia, implantes, estética, odontopediatría y prevención. Turnos por WhatsApp a toda hora.">
+<meta property="og:title" content="Sonrisa Viva Odontología">
+<meta property="og:description" content="Odontología cercana y sin dolor. Sacá tu turno por WhatsApp a cualquier hora.">
+
+<!-- PWA: instalable en el celular -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b4f5c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<!-- Tipografía -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+<!-- Tailwind CSS v4 por CDN, con versión fija para que nada cambie solo -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+  /* COLORES Y TIPOGRAFÍA: cambiá estos valores y cambia toda la página */
+  @theme {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --color-petroleo: #0b4f5c;   /* color principal */
+    --color-hondo:    #083a44;   /* pie de página */
+    --color-agua:     #14827f;   /* enlaces y detalles */
+    --color-menta:    #d8f1ec;   /* fondos suaves */
+    --color-gris:     #f4f7f7;   /* secciones alternadas */
+    --color-tinta:    #12313a;   /* textos */
+    --color-suave:    #4d666d;   /* textos secundarios */
+    --color-wsp:      #5fdc92;   /* botones de WhatsApp */
+  }
+  @layer components {
+    .caja   { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+    .seccion{ @apply py-16 sm:py-24; }
+    .titulo { @apply text-3xl sm:text-[2.6rem] leading-[1.1] font-extrabold tracking-tight text-balance; }
+    .bajada { @apply mt-4 max-w-[60ch] text-lg text-suave; }
+    .btn, .btn-wsp, .btn-borde { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3 text-center font-bold transition duration-200 active:scale-[.98]; }
+    .btn-wsp{ @apply bg-wsp text-[#06291a] hover:bg-[#7be8a7] hover:-translate-y-0.5; }
+    .btn-borde{ @apply border-2 border-petroleo/25 text-petroleo hover:border-petroleo hover:bg-menta; }
+    .foto   { @apply bg-menta object-cover; }
+  }
+</style>
+<style>
+  :root{color-scheme:light}
+  section[id]{scroll-margin-top:72px}
+  :focus-visible{outline:3px solid #14827f;outline-offset:3px}
+  .oscuro :focus-visible{outline-color:#fff}
+  /* Aparición suave al hacer scroll. La clase "anima" la pone el JavaScript:
+     si algo falla, el contenido se ve igual. */
+  .anima{opacity:0;transform:translateY(22px)}
+  .anima.ver{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+  dialog::backdrop{background:rgb(4 26 31/.88)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+
+<body class="bg-white font-sans text-base leading-relaxed text-tinta antialiased">
+
+<!-- Íconos reutilizables: se usan con <use href="#nombre"> -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="14" fill="#0b4f5c"/>
+    <path d="M10 20c2 11 7 17 14 17s12-6 14-17c-9 4-19 4-28 0Z" fill="#fff"/>
+    <circle cx="35.500" cy="11.500" r="3.500" fill="#5fdc92"/>
+  </symbol>
+  <symbol id="i-wsp" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.100l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300c-.2.300-.9.900-.9 2.200s1 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.200v13.600c0 .8.900 1.300 1.500.8l10.200-6.800c.6-.4.6-1.200 0-1.600L9.500 4.400C8.900 3.900 8 4.400 8 5.200Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9Z"/></symbol>
+</svg>
+
+<!-- ============ 1. ENCABEZADO FIJO ============ -->
+<header class="sticky top-0 z-40 border-b border-petroleo/10 bg-white">
+  <div class="caja flex h-[72px] items-center justify-between gap-2 max-[359px]:px-3.5 sm:gap-4">
+    <a href="#inicio" class="flex items-center gap-2 whitespace-nowrap text-petroleo sm:gap-3">
+      <svg class="size-10 shrink-0 max-[359px]:size-8" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="leading-tight"><b class="block text-base font-extrabold sm:text-lg">Sonrisa Viva</b><span class="block text-[13px] text-suave">Odontología</span></span>
+    </a>
+    <nav id="menu" aria-label="Principal" class="absolute inset-x-0 top-full hidden border-b border-petroleo/10 bg-white px-5 py-3 shadow-lg lg:static lg:flex lg:gap-7 lg:border-0 lg:p-0 lg:shadow-none [&.abierto]:block">
+      <a class="block py-3 font-semibold transition hover:text-agua" href="#nosotros">Quiénes somos</a>
+      <a class="block py-3 font-semibold transition hover:text-agua" href="#servicios">Servicios</a>
+      <a class="block py-3 font-semibold transition hover:text-agua" href="#videos">Videos</a>
+      <a class="block py-3 font-semibold transition hover:text-agua" href="#testimonios">Testimonios</a>
+    </nav>
+    <div class="flex items-center sm:gap-2">
+      <a href="#turnos" class="btn min-h-11 bg-petroleo px-4 py-2 text-[15px] whitespace-nowrap max-[359px]:px-3 max-[359px]:text-sm sm:px-5 sm:text-base text-white hover:bg-agua">Sacar Turno</a>
+      <button id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú" class="grid size-11 cursor-pointer place-items-center rounded-full text-petroleo hover:bg-menta lg:hidden">
+        <svg class="size-6" fill="none" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 2. PORTADA ============ -->
+<section id="inicio" class="relative overflow-hidden">
+  <div class="caja grid lg:min-h-[min(680px,calc(100vh-72px))] lg:grid-cols-2 lg:items-center">
+    <div class="py-10 sm:py-16 lg:pr-12">
+      <h1 class="text-[2.6rem] leading-[1.04] font-extrabold tracking-tight text-balance text-petroleo sm:text-6xl">Volvé a sonreír con ganas</h1>
+      <p class="mt-5 max-w-[46ch] text-lg text-suave sm:text-xl">Cuidamos la salud y la estética de tus dientes con tiempo, explicaciones claras y tratamientos pensados para que no duelan.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a data-wsp class="btn-wsp"><svg class="size-6" aria-hidden="true"><use href="#i-wsp"/></svg>Agendar Turno por WhatsApp</a>
+        <a href="#servicios" class="btn-borde">Ver Servicios</a>
+      </div>
+    </div>
+  </div>
+  <!-- En celular va debajo del texto; en escritorio llega hasta el borde derecho -->
+  <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1400&q=75" alt="Odontólogo conversando con una paciente en el consultorio" fetchpriority="high"
+       class="foto h-72 w-full rounded-tl-[6rem] sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2 lg:rounded-tl-none lg:rounded-bl-[12rem]">
+</section>
+
+<!-- ============ 3. QUIÉNES SOMOS ============ -->
+<section id="nosotros" class="seccion bg-gris">
+  <div class="caja grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
+    <img data-anima loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=70" alt="Consultorio odontológico moderno y luminoso" class="foto aspect-[4/3] w-full rounded-3xl rounded-br-[7rem] lg:aspect-[4/5]">
+    <div data-anima>
+      <h2 class="titulo">Un consultorio donde te escuchan primero</h2>
+      <p class="mt-5 text-lg">La doctora Lucía Ferrán abrió Sonrisa Viva en 2012 con una idea simple: nadie debería postergar su salud por miedo al dentista. Hoy trabaja con un equipo de cuatro profesionales que comparten esa forma de atender.</p>
+      <p class="mt-4 text-lg">Antes de tocar un instrumento, conversamos. Te contamos qué vemos, qué opciones hay y cuánto cuesta cada una. Vos decidís y vamos a tu ritmo.</p>
+      <dl class="mt-8 divide-y divide-petroleo/15 border-y border-petroleo/15">
+        <div class="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6"><dt class="font-bold text-petroleo">Sin dolor</dt><dd class="text-suave">Anestesia cuidadosa y pausas cada vez que las necesites.</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6"><dt class="font-bold text-petroleo">Trato humano</dt><dd class="text-suave">Te atiende siempre la misma persona, que conoce tu historia.</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6"><dt class="font-bold text-petroleo">Cuentas claras</dt><dd class="text-suave">Presupuesto por escrito antes de empezar.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SERVICIOS (salen de data.js) ============ -->
+<section id="servicios" class="seccion">
+  <div class="caja">
+    <h2 class="titulo">Tratamientos para cada etapa</h2>
+    <p class="bajada">Desde el primer diente hasta la sonrisa que querés recuperar.</p>
+    <div id="lista-servicios" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6"></div>
+  </div>
+</section>
+
+<!-- ============ 5. VIDEOS Y CASOS DE ÉXITO (salen de data.js) ============ -->
+<section id="videos" class="seccion bg-menta">
+  <div class="caja">
+    <h2 class="titulo">Historias que se cuentan sonriendo</h2>
+    <p class="bajada">Casos de éxito y explicaciones cortas, grabados en el consultorio.</p>
+    <div id="lista-videos" class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============ 6. TESTIMONIOS (salen de data.js) ============ -->
+<section id="testimonios" class="seccion">
+  <div class="caja">
+    <h2 class="titulo">Lo que dicen los pacientes</h2>
+    <p id="aviso-ejemplo" class="mt-3 text-sm text-suave" hidden>Reseñas de ejemplo para esta demostración.</p>
+    <div id="lista-testimonios" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ============ 7. TURNOS POR WHATSAPP ============ -->
+<section id="turnos" class="seccion oscuro bg-petroleo text-white">
+  <div class="caja grid items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-16">
+    <div data-anima>
+      <h2 class="titulo">Sacá tu turno ahora, sea la hora que sea</h2>
+      <p class="mt-5 max-w-[54ch] text-lg text-white/85">Nuestro asistente virtual atiende por WhatsApp las 24 horas, los siete días. Le escribís como a cualquier persona y te responde en el momento.</p>
+      <ul class="mt-7 space-y-3 text-lg">
+        <li class="flex gap-3"><span class="mt-2.5 size-2.5 shrink-0 rounded-full bg-wsp"></span>Te muestra los horarios libres y reserva el que elijas.</li>
+        <li class="flex gap-3"><span class="mt-2.5 size-2.5 shrink-0 rounded-full bg-wsp"></span>Responde sobre tratamientos, obras sociales y precios.</li>
+        <li class="flex gap-3"><span class="mt-2.5 size-2.5 shrink-0 rounded-full bg-wsp"></span>Te recuerda el turno el día anterior y te deja cambiarlo.</li>
+      </ul>
+      <a data-wsp class="btn-wsp mt-9 w-full px-8 py-4 text-lg sm:w-auto"><svg class="size-7" aria-hidden="true"><use href="#i-wsp"/></svg>Escribir por WhatsApp</a>
+      <p class="mt-4 text-sm text-white/75">Si preferís hablar con una persona, pedíselo al asistente.</p>
+    </div>
+
+    <!-- Conversación de muestra -->
+    <figure data-anima class="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] bg-[#efe9e1] text-[15px] leading-snug text-[#14262b] shadow-2xl">
+      <figcaption class="flex items-center gap-3 bg-white px-5 py-4">
+        <svg class="size-10 shrink-0" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span><b class="block">Sonrisa Viva</b><span class="block text-[13px] text-agua">Asistente virtual, en línea</span></span>
+      </figcaption>
+      <div class="flex flex-col gap-2.5 p-4 [&>p]:max-w-[84%] [&>p]:rounded-2xl [&>p]:px-3.5 [&>p]:py-2.5">
+        <p class="self-end bg-[#d6f8d0]">Hola! Tienen lugar para una limpieza esta semana?</p>
+        <p class="bg-white">¡Hola! Sí. Para limpieza tengo estos horarios:<br><b>1.</b> Miércoles, 16:30<br><b>2.</b> Jueves, 10:00<br><b>3.</b> Viernes, 18:00</p>
+        <p class="self-end bg-[#d6f8d0]">El jueves a las 10</p>
+        <p class="bg-white">Listo, quedó reservado para el jueves a las 10:00. Te aviso el miércoles para confirmarlo.</p>
+        <p class="self-end bg-[#d6f8d0]">Genial, gracias!</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 8. PIE DE PÁGINA ============ -->
+<footer class="oscuro bg-hondo pt-14 pb-28 text-white/85">
+  <div class="caja">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_.7fr]">
+      <div>
+        <p class="flex items-center gap-3 text-lg font-extrabold text-white"><svg class="size-10" aria-hidden="true"><use href="#i-logo"/></svg>Sonrisa Viva Odontología</p>
+        <address class="mt-4 space-y-1 not-italic">
+          <p id="pie-direccion"></p><p id="pie-telefono"></p><p id="pie-email"></p>
+        </address>
+      </div>
+      <div>
+        <h2 class="font-bold text-white">Horarios de atención</h2>
+        <dl id="pie-horarios" class="mt-3 max-w-xs"></dl>
+      </div>
+      <div>
+        <h2 class="font-bold text-white">Seguinos</h2>
+        <ul id="pie-redes" class="mt-1"></ul>
+      </div>
+    </div>
+    <!-- Aparece solo si el navegador permite instalar la web como app -->
+    <button id="instalar" type="button" hidden class="btn mt-8 border-2 border-white/40 text-white hover:bg-white/10">Instalar en este dispositivo</button>
+    <p class="mt-10 border-t border-white/15 pt-6 text-sm text-white/70">Sitio web de demostración - Propuesta comercial</p>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a data-wsp aria-label="Escribir por WhatsApp" class="fixed right-5 bottom-5 z-30 grid size-15 place-items-center rounded-full bg-wsp text-[#06291a] shadow-lg ring-2 shadow-black/25 ring-white transition duration-200 hover:scale-108">
+  <svg class="size-8" aria-hidden="true"><use href="#i-wsp"/></svg>
+</a>
+
+<!-- Ventana del reproductor: el video se carga recién al abrirla -->
+<dialog id="reproductor" aria-labelledby="rep-titulo" class="m-auto w-[min(94vw,960px)] bg-transparent text-white [&.vertical]:w-[min(94vw,calc(78vh*9/16))]">
+  <div class="mb-3 flex items-center justify-between gap-4">
+    <p id="rep-titulo" class="text-lg font-bold"></p>
+    <button id="rep-cerrar" type="button" aria-label="Cerrar video" class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/15 hover:bg-white/30"><svg class="size-6" fill="none" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="rep-marco" class="aspect-video overflow-hidden rounded-2xl bg-black [.vertical_&]:aspect-[9/16] [&>*]:size-full"></div>
+</dialog>
+
+<!-- Contenido editable. Tiene que ir antes del código que lo usa. -->
+<script src="data.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  // Escapa caracteres especiales, para que un texto con < o & no rompa la página
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const icono = (id, clase) => `<svg class="${clase}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const C = DATA.consultorio;
+
+  /* ---------- WhatsApp: todos los botones usan el número de data.js ---------- */
+  const wsp = (mensaje) => `https://wa.me/${C.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje)}`;
+  document.querySelectorAll("[data-wsp]").forEach((a) => {
+    a.href = wsp(C.mensaje);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  /* ---------- Listas: muestra 6 y agrega "Ver más" cuando hay más ---------- */
+  function listar(id, items, tarjeta, porVez = 6) {
+    const caja = $(id);
+    let vistos = 0;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "btn-borde mx-auto mt-10 flex";
+    boton.textContent = "Ver más";
+    const sumar = () => {
+      caja.insertAdjacentHTML("beforeend",
+        items.slice(vistos, vistos + porVez).map((x, i) => tarjeta(x, vistos + i)).join(""));
+      const primera = caja.children[vistos];
+      vistos = Math.min(vistos + porVez, items.length);
+      boton.hidden = vistos >= items.length;
+      boton.style.display = boton.hidden ? "none" : "";
+      return primera;
+    };
+    boton.onclick = () => {
+      const primera = sumar();
+      primera.tabIndex = -1;                 // lleva el foco a lo recién agregado
+      primera.focus({ preventScroll: true });
+    };
+    caja.after(boton);
+    sumar();
+  }
+
+  /* ---------- Servicios ---------- */
+  // Reparte las tarjetas para que las filas queden completas con cualquier cantidad
+  const ancho = (i, n) => {
+    const grande = n % 3 === 2 ? i < 2 : n % 3 === 1 && n > 1 ? i < 4 : false;
+    return (n === 1 ? "lg:col-span-6 " : grande ? "lg:col-span-3 " : "lg:col-span-2 ")
+         + (n % 2 && i === 0 ? "sm:max-lg:col-span-2" : "");
+  };
+  $("lista-servicios").innerHTML = DATA.servicios.map((s, i) => `
+    <a data-anima href="${esc(wsp(`¡Hola! Quiero consultar por ${s.titulo}.`))}" target="_blank" rel="noopener"
+       class="${ancho(i, DATA.servicios.length)} group flex flex-col overflow-hidden rounded-3xl bg-gris transition duration-300 hover:bg-menta">
+      <span class="block h-52 overflow-hidden bg-menta lg:h-60"><img loading="lazy" src="${esc(s.imagen)}" alt="${esc(s.alt)}" class="foto size-full transition duration-500 group-hover:scale-105"></span>
+      <span class="flex flex-1 flex-col p-6">
+        <b class="text-xl font-bold text-petroleo">${esc(s.titulo)}</b>
+        <span class="mt-2 text-suave">${esc(s.descripcion)}</span>
+        <span class="mt-auto pt-5 font-bold text-agua group-hover:underline">Consultar por WhatsApp</span>
+      </span>
+    </a>`).join("");
+
+  /* ---------- Videos ---------- */
+  // Reconoce enlaces de YouTube (normales, cortos, Shorts, embed), Vimeo y archivos
+  function leerVideo(url) {
+    let m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (m) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`,
+                    portada: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, vertical: url.includes("/shorts/") };
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+    if (m) return { src: `https://player.vimeo.com/video/${m[1]}?autoplay=1${m[2] ? "&h=" + m[2] : ""}` };
+    return { src: url, archivo: true };
+  }
+  listar("lista-videos", DATA.videos, (v, i) => {
+    const portada = v.miniatura || leerVideo(v.url).portada;
+    return `
+    <button data-anima data-video="${i}" type="button" class="group block w-full cursor-pointer rounded-3xl text-left">
+      <span class="relative block aspect-video overflow-hidden rounded-3xl bg-petroleo">
+        ${portada ? `<img loading="lazy" src="${esc(portada)}" alt="" class="foto size-full transition duration-500 group-hover:scale-105">` : ""}
+        <span class="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-white text-petroleo shadow-lg transition duration-200 group-hover:scale-110">${icono("i-play", "size-8")}</span>
+      </span>
+      <b class="mt-4 block text-xl font-bold text-petroleo">${esc(v.titulo)}</b>
+      <span class="mt-1 block text-suave">${esc(v.descripcion)}</span>
+    </button>`;
+  });
+
+  const rep = $("reproductor");
+  $("lista-videos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-video]");
+    if (!b) return;
+    const v = DATA.videos[b.dataset.video], info = leerVideo(v.url);
+    const el = document.createElement(info.archivo ? "video" : "iframe");
+    if (info.archivo) { el.controls = el.autoplay = el.playsInline = true; }
+    else {
+      el.title = v.titulo;
+      el.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      el.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube lo exige
+    }
+    el.src = info.src;
+    $("rep-titulo").textContent = v.titulo;
+    rep.classList.toggle("vertical", !!info.vertical);
+    $("rep-marco").replaceChildren(el);
+    rep.showModal();
+  });
+  $("rep-cerrar").onclick = () => rep.close();
+  rep.addEventListener("click", (e) => { if (e.target === rep) rep.close(); }); // clic afuera
+  rep.addEventListener("close", () => $("rep-marco").replaceChildren());        // corta el sonido
+
+  /* ---------- Testimonios ---------- */
+  $("aviso-ejemplo").hidden = !DATA.testimoniosDeEjemplo;
+  listar("lista-testimonios", DATA.testimonios, (t) => {
+    const n = Math.max(0, Math.min(5, Math.round(t.estrellas)));
+    return `
+    <figure data-anima class="flex flex-col rounded-3xl bg-gris p-7">
+      <div role="img" aria-label="${n} de 5 estrellas" class="flex gap-1">
+        ${[1, 2, 3, 4, 5].map((k) => icono("i-estrella", `size-5 ${k <= n ? "text-[#e5a50a]" : "text-petroleo/20"}`)).join("")}
+      </div>
+      <blockquote class="mt-4 text-lg leading-relaxed">${esc(t.texto)}</blockquote>
+      <figcaption class="mt-auto pt-6"><b class="block text-petroleo">${esc(t.nombre)}</b><span class="text-sm text-suave">${esc(t.tratamiento)}</span></figcaption>
+    </figure>`;
+  });
+
+  /* ---------- Pie de página ---------- */
+  $("pie-direccion").textContent = C.direccion;
+  $("pie-telefono").textContent = C.telefono;
+  $("pie-email").textContent = C.email;
+  $("pie-horarios").innerHTML = C.horarios.map((h) =>
+    `<div class="flex justify-between gap-4 py-1"><dt>${esc(h.dias)}</dt><dd class="text-white">${esc(h.horas)}</dd></div>`).join("");
+  $("pie-redes").innerHTML = C.redes.map((r) =>
+    `<li><a class="inline-block py-2 underline-offset-4 hover:text-white hover:underline" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nombre)}</a></li>`).join("");
+
+  /* ---------- Menú del celular ---------- */
+  const menu = $("menu"), bm = $("abrir-menu");
+  const alternar = (si) => { menu.classList.toggle("abierto", si); bm.setAttribute("aria-expanded", si); };
+  bm.onclick = () => alternar(!menu.classList.contains("abierto"));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) alternar(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") alternar(false); });
+
+  /* ---------- Fotos que no cargan: queda el fondo de color, sin ícono roto ---------- */
+  document.addEventListener("error", (e) => {
+    if (e.target.tagName === "IMG") e.target.style.visibility = "hidden";
+  }, true);
+
+  /* ---------- Animación al hacer scroll ---------- */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const ojo = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      ojo.unobserve(e.target);
+      e.target.classList.add("ver");
+      // Al terminar se quitan las clases, para no pisar las transiciones de Tailwind
+      setTimeout(() => e.target.classList.remove("anima", "ver"), 700);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("[data-anima]").forEach((el) => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("anima"); ojo.observe(el); }
+    });
+  }
+
+  /* ---------- PWA: funciona sin conexión y se puede instalar ---------- */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    addEventListener("load", async () => {
+      try {
+        await navigator.serviceWorker.register("sw.js");
+        const reg = await navigator.serviceWorker.ready;
+        // Guarda también lo que cargó antes de que existiera el service worker
+        const externas = new Set(performance.getEntriesByType("resource").map((r) => r.name));
+        document.querySelectorAll("img").forEach((i) => externas.add(i.src));
+        reg.active.postMessage({ guardar: [...externas].filter((u) => u.startsWith("https:")) });
+      } catch (err) { console.warn("Sin modo offline:", err); }
+    });
+  }
+  let aviso;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); aviso = e; $("instalar").hidden = false; });
+  addEventListener("appinstalled", () => { $("instalar").hidden = true; });
+  $("instalar").onclick = async () => { $("instalar").hidden = true; await aviso?.prompt(); };
+}
+</script>
+</body>
+</html>
